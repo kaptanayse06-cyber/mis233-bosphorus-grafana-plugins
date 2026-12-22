@@ -1,0 +1,11 @@
+{
+  "name": "bosphorus-mock-telemetry-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js WebSocket + REST JSON/CSV Bosphorus telemetry feed for MIS 233 Grafana Final Project",
+  "author": "Ayşenaz Kaptan",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

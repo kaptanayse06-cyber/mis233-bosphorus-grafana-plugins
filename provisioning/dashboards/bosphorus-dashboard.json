@@ -1,0 +1,129 @@
+{
+  "uid": "bosphorus-ai-mis233",
+  "title": "Bosphorus Telemetry & Client-Side AI Suite — Ayşenaz Kaptan (MIS 233)",
+  "tags": ["mis233", "bosphorus", "ai", "websocket", "aysenaz-kaptan"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "",
+  "time": {
+    "from": "now-2m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "aysenazkaptan-bosphorusai-panel",
+      "title": "Live WebSocket Stream + Client-Side Online ESN-RLS Neural Forecaster (Kandilli Station)",
+      "gridPos": { "x": 0, "y": 0, "w": 15, "h": 11 },
+      "datasource": {
+        "type": "aysenazkaptan-bosphorus-datasource",
+        "uid": "bosphorus-telemetry-ds"
+      },
+      "options": {
+        "accentTheme": "cyan",
+        "viewMode": "forecast",
+        "forecastHorizon": 10,
+        "reservoirSize": 22,
+        "forgettingFactor": 0.985,
+        "anomalyThreshold": 2.3,
+        "showConfidenceBand": true,
+        "creditText": "Developed by Ayşenaz Kaptan, Fall 2026"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "station": "Kandilli-Seismic",
+          "sourceMode": "websocket",
+          "format": "timeseries",
+          "operation": "raw",
+          "metricFilter": "all",
+          "scenario": "normal",
+          "points": 75,
+          "intervalMs": 1000
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "aysenazkaptan-correlation-panel",
+      "title": "Live Lagged Cross-Correlation & Anomaly Root-Cause Attribution (Bebek Narrows)",
+      "gridPos": { "x": 15, "y": 0, "w": 9, "h": 11 },
+      "datasource": {
+        "type": "aysenazkaptan-bosphorus-datasource",
+        "uid": "bosphorus-telemetry-ds"
+      },
+      "options": {
+        "colorPalette": "ocean",
+        "maxLag": 4,
+        "showCellValues": true,
+        "creditText": "Developed by Ayşenaz Kaptan, Fall 2026"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "station": "Bebek-Current",
+          "sourceMode": "websocket",
+          "format": "timeseries",
+          "operation": "raw",
+          "metricFilter": "all",
+          "scenario": "normal",
+          "points": 75,
+          "intervalMs": 1000
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "aysenazkaptan-bosphorusai-panel",
+      "title": "Existing Built-in Grafana TestData Source + Client-Side ESN-RLS Forecaster",
+      "gridPos": { "x": 0, "y": 11, "w": 13, "h": 10 },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "grafana-testdata-ds"
+      },
+      "options": {
+        "accentTheme": "emerald",
+        "viewMode": "forecast",
+        "forecastHorizon": 8,
+        "reservoirSize": 20,
+        "forgettingFactor": 0.985,
+        "anomalyThreshold": 2.35,
+        "showConfidenceBand": true,
+        "creditText": "Developed by Ayşenaz Kaptan, Fall 2026"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "seriesCount": 2,
+          "spread": 2.5,
+          "startValue": 15
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "REST CSV Parser → Table Format Conversion + EWMA Smoothing (Sarayburnu AIS)",
+      "gridPos": { "x": 13, "y": 11, "w": 11, "h": 10 },
+      "datasource": {
+        "type": "aysenazkaptan-bosphorus-datasource",
+        "uid": "bosphorus-telemetry-ds"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "station": "Sarayburnu-Traffic",
+          "sourceMode": "rest_csv",
+          "format": "table",
+          "operation": "ewma",
+          "metricFilter": "all",
+          "scenario": "normal",
+          "points": 30,
+          "intervalMs": 1000
+        }
+      ]
+    }
+  ]
+}

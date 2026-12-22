@@ -1,0 +1,33 @@
+services:
+  telemetry-server:
+    image: node:20-alpine
+    container_name: bosphorus-telemetry-server
+    working_dir: /app
+    volumes:
+      - ./mock-server:/app:ro
+    command: ["node", "server.js"]
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:11.2.2
+    container_name: bosphorus-grafana
+    depends_on:
+      - telemetry-server
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=aysenazkaptan-bosphorus-datasource,aysenazkaptan-bosphorusai-panel,aysenazkaptan-correlation-panel
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_DEFAULT_THEME=dark
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/bosphorus-dashboard.json
+    volumes:
+      - ./plugins/aysenazkaptan-bosphorus-datasource/dist:/var/lib/grafana/plugins/aysenazkaptan-bosphorus-datasource:ro
+      - ./plugins/aysenazkaptan-bosphorusai-panel/dist:/var/lib/grafana/plugins/aysenazkaptan-bosphorusai-panel:ro
+      - ./plugins/aysenazkaptan-correlation-panel/dist:/var/lib/grafana/plugins/aysenazkaptan-correlation-panel:ro
+      - ./provisioning:/etc/grafana/provisioning:ro
+    restart: unless-stopped

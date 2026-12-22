@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Ayşenaz Kaptan - Bosphorus Correlation Matrix",
+  "id": "aysenazkaptan-correlation-panel",
+  "info": {
+    "description": "Interactive Multivariate Lagged Cross-Correlation Heatmap & Anomaly Attribution Panel. Developed by Ayşenaz Kaptan, Fall 2026.",
+    "author": {
+      "name": "Ayşenaz Kaptan"
+    },
+    "keywords": ["correlation", "heatmap", "attribution", "bosphorus", "analytics", "mis233"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "1.0.0",
+    "updated": "2026-12-22"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=10.0.0",
+    "plugins": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "mis233-bosphorus-grafana-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MIS 233 Final Project - Bosphorus Telemetry & Client-Side AI Grafana Plugins by Ayşenaz Kaptan",
+  "author": "Ayşenaz Kaptan",
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

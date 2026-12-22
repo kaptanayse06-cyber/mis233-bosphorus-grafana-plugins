@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Ayşenaz Kaptan - Bosphorus AI Forecaster",
+  "id": "aysenazkaptan-bosphorusai-panel",
+  "info": {
+    "description": "Interactive Telemetry Panel with Client-Side Online Echo State Network (ESN-RLS) Forecasting, Anomaly Detection & Baseline Ablation. Developed by Ayşenaz Kaptan, Fall 2026.",
+    "author": {
+      "name": "Ayşenaz Kaptan"
+    },
+    "keywords": ["ai", "reservoir-computing", "esn", "forecasting", "anomaly-detection", "bosphorus", "mis233"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "1.0.0",
+    "updated": "2026-12-22"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=10.0.0",
+    "plugins": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Ayşenaz Kaptan - Bosphorus Telemetry Data Source",
+  "id": "aysenazkaptan-bosphorus-datasource",
+  "metrics": true,
+  "streaming": true,
+  "info": {
+    "description": "Live WebSocket, REST JSON/CSV, and Mock telemetry data source for Bosphorus & Marmara environmental/seismic monitoring. Developed by Ayşenaz Kaptan, Fall 2026.",
+    "author": {
+      "name": "Ayşenaz Kaptan"
+    },
+    "keywords": ["bosphorus", "websocket", "rest", "csv", "telemetry", "mis233"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "1.0.0",
+    "updated": "2026-12-22"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=10.0.0",
+    "plugins": []
+  }
+}

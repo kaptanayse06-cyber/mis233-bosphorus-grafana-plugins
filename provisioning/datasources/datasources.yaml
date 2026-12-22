@@ -1,0 +1,19 @@
+apiVersion: 1
+
+datasources:
+  - name: Ayşenaz Kaptan - Bosphorus Telemetry
+    type: aysenazkaptan-bosphorus-datasource
+    uid: bosphorus-telemetry-ds
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      apiUrl: http://localhost:4000
+      wsUrl: ws://localhost:4000/ws
+
+  - name: Grafana Built-in TestData
+    type: grafana-testdata-datasource
+    uid: grafana-testdata-ds
+    access: proxy
+    isDefault: false
+    editable: true
