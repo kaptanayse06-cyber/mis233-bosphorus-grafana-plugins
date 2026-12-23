@@ -2,7 +2,14 @@
 
 **Course:** MIS 233.01 Advanced Web Development — Boğaziçi University  
 **Author:** Developed by **Ayşenaz Kaptan**, Fall 2026  
+**GitHub Repository:** [https://github.com/kaptanayse06-cyber/mis233-bosphorus-grafana-plugins](https://github.com/kaptanayse06-cyber/mis233-bosphorus-grafana-plugins)  
 **Track:** Grafana Plugin Suite (1 Custom Data Source Plugin + 2 Custom Panel Plugins + Live WebSocket/REST/CSV Telemetry Feed)
+
+---
+
+## Live Screenshot Inside Grafana
+
+![Bosphorus Telemetry & Client-Side AI Suite running live in Grafana — Developed by Ayşenaz Kaptan, Fall 2026](docs/screenshots/grafana-live-dashboard.png)
 
 ---
 

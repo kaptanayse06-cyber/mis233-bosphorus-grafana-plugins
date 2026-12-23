@@ -143,7 +143,7 @@ export const CorrelationPanel: React.FC<Props> = ({ options, data, width, height
           }}
         >
           {/* Correlation Matrix Grid */}
-          <div style={{ flex: 1.25, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <div style={{ flex: 1.25, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
             <div
               style={{
                 display: 'grid',
